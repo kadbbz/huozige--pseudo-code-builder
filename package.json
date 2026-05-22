@@ -1,0 +1,33 @@
+{
+  "name": "huozige-pseudo-code-builder",
+  "version": "0.1.1",
+  "description": "CLI for generating Java, Vue, and CSS pseudo code from Forguncy application repositories.",
+  "type": "module",
+  "bin": {
+    "hzg-pseudo-code-builder": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "clean": "rm -rf dist",
+    "build": "npm run clean && tsc -p tsconfig.json",
+    "build:test": "tsc -p tsconfig.test.json",
+    "start": "node dist/cli.js",
+    "prepare": "npm run build",
+    "test": "npm run build && npm run build:test && node --test dist/test/test/*.test.js",
+    "test:regression": "npm run build && npm run build:test && node dist/test/test/regression-projects.js"
+  },
+  "keywords": [
+    "cli",
+    "forguncy",
+    "pseudo-code",
+    "vue",
+    "spring-boot"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "typescript": "^5.9.3"
+  }
+}
